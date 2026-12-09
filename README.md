@@ -2,6 +2,11 @@
 
 Autonomous navigation & mapping for ROSbot with a web user interface powered by Foxglove. Works over the Internet thanks to Husarnet VPN
 
+| ROS distro | Supported                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| Jazzy      | ✅ [`main`](https://github.com/husarion/rosbot_autonomy_ros/tree/main) branch                              |
+| Humble     | ❌ last supported: [`humble-0.1.0`](https://github.com/husarion/rosbot_autonomy_ros/tree/humble-0.1.0) tag |
+
 ![autonomy-result](https://github-readme-figures.s3.eu-central-1.amazonaws.com/rosbot/rosbot-autonomy/rosbot-autonomy.webp)
 
 ## 🛠️ Setup Repository
@@ -11,7 +16,7 @@ Autonomous navigation & mapping for ROSbot with a web user interface powered by 
 ```bash
 mkdir rosbot_autonomy_ws
 cd rosbot_autonomy_ws
-git clone -b jazzy https://github.com/husarion/rosbot_autonomy_ros.git src/rosbot_autonomy_ros
+git clone https://github.com/husarion/rosbot_autonomy_ros.git src/rosbot_autonomy_ros
 ```
 
 ### Build
