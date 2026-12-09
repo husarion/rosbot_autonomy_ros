@@ -1,4 +1,4 @@
-// Copyright 2024 Husarion sp. z o.o.
+// Copyright 2024 Husarion S.A.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -48,7 +48,13 @@ AutosaveMapNode::AutosaveMapNode(const std::string &node_name,
 void AutosaveMapNode::SaveMapCB() {
   if (save_map_client_->wait_for_service(SAVE_MAP_CONNECTION_TIMEOUT)) {
     auto request = CreateSaveMapRequest();
-    save_map_client_->async_send_request(request);
+    save_map_client_->async_send_request(
+        request,
+        [this](rclcpp::Client<nav2_msgs::srv::SaveMap>::SharedFuture future) {
+          if (!future.get()->result) {
+            RCLCPP_WARN(get_logger(), "map_saver failed to save the map");
+          }
+        });
   } else {
     RCLCPP_WARN(get_logger(), "map_saver/save_map service unavailable");
   }

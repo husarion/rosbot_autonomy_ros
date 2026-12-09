@@ -29,6 +29,7 @@ def generate_launch_description():
     params_file = LaunchConfiguration("params_file")
     use_sim_time = LaunchConfiguration("use_sim_time")
     log_level = LaunchConfiguration("log_level")
+    slam_executable = LaunchConfiguration("slam_executable")
 
     # Variables
     lifecycle_nodes = ["slam_toolbox", "map_saver"]
@@ -60,8 +61,14 @@ def generate_launch_description():
 
     declare_use_sim_time_arg = DeclareLaunchArgument(
         "use_sim_time",
-        default_value="True",
+        default_value="False",
         description="Use simulation (Gazebo) clock if true",
+    )
+
+    declare_slam_executable_arg = DeclareLaunchArgument(
+        "slam_executable",
+        default_value="sync_slam_toolbox_node",
+        description="slam_toolbox node: sync_slam_toolbox_node or lifelong_slam_toolbox_node",
     )
 
     declare_log_level_arg = DeclareLaunchArgument(
@@ -100,16 +107,21 @@ def generate_launch_description():
             SetRemap(src="/scan", dst="scan"),
             SetRemap(src="/tf", dst="tf"),
             SetRemap(src="/tf_static", dst="tf_static"),
-            SetRemap(src="/map", dst="map"),
             LifecycleNode(
                 package="slam_toolbox",
-                executable="sync_slam_toolbox_node",
+                executable=slam_executable,
                 name="slam_toolbox",
                 namespace="",
                 output="screen",
                 parameters=[
                     configured_params,
-                    {"use_sim_time": use_sim_time, "use_lifecycle_manager": True},
+                    # Relative map_name keeps map and map_metadata (derived from it) in the
+                    # namespace; a /map remap alone leaves /map_metadata global.
+                    {
+                        "use_sim_time": use_sim_time,
+                        "use_lifecycle_manager": True,
+                        "map_name": "map",
+                    },
                 ],
                 arguments=["--ros-args", "--log-level", log_level],
             ),  # namespace="" inherits the pushed ROS namespace (like map_saver)
@@ -121,6 +133,7 @@ def generate_launch_description():
         declare_params_file_arg,
         declare_use_sim_time_arg,
         declare_log_level_arg,
+        declare_slam_executable_arg,
         map_server,
         slam_toolbox,
     ]
