@@ -45,7 +45,7 @@ controller_server:
       vx_std: 0.35
       vy_std: 0.2
       wz_std: 0.4
-      vx_max: 0.7
+      vx_max: 0.5
       vx_min: -0.4
       vy_max: 0.4
       vy_min: -0.4
@@ -96,12 +96,10 @@ controller_server:
         near_goal_distance: 0.7
         # One costmap lookup per 4th rollout point (the single heaviest critic).
         # consider_footprint is false, so only vx_max sets the lookup spacing:
-        # 4 * model_dt * vx_max = 4 * 0.1 * 0.7 = 0.28 m between lookups. At
-        # model_dt 0.1 a single step (0.07 m) already exceeds one costmap cell
-        # (0.05 m), so no trajectory_point_step restores a strict no-cell-skipped
-        # guarantee — that would need a smaller model_dt. The real margin is
-        # inflation_radius (0.7 m, see nav2_common.yaml): 0.28 m is ~40% of it, so
-        # consecutive lookups still overlap any obstacle's inflated halo.
+        # 4 * model_dt * vx_max = 4 * 0.1 * 0.5 = 0.2 m between lookups, i.e. 4 costmap
+        # cells (0.05 m) at a time. The margin is inflation_radius (0.7 m, see
+        # nav2_common.yaml): 0.2 m is ~30% of it, so consecutive lookups still overlap
+        # any obstacle's inflated halo.
         trajectory_point_step: 4
       PathAlignCritic:
         enabled: true

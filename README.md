@@ -163,6 +163,12 @@ exist on the namespaced `/<namespace>/tf` topic, never on the bridged global one
 keep working for a namespaced robot, the same way `bringup.launch.py` does for the rest
 of the nav2 stack via `SetRemap`.
 
+### Speed limit
+
+Navigation drives at up to 0.5 m/s by default, with every controller. The limit is
+`velocity_smoother.max_velocity` in [`nav2_common.yaml`](./rosbot_navigation/config/nav2_common.yaml);
+MPPI also plans with `vx_max` in [`nav2_mppi.yaml`](./rosbot_navigation/config/nav2_mppi.yaml).
+
 ### Velocity command arbitration
 
 The driver arbitrates between velocity sources inside its control loop
