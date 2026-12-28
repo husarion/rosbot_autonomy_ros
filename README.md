@@ -7,6 +7,9 @@ Autonomous navigation & mapping for ROSbot with a web user interface powered by 
 | Jazzy      | ✅ [`main`](https://github.com/husarion/rosbot_autonomy_ros/tree/main) branch                              |
 | Humble     | ❌ last supported: [`humble-0.1.0`](https://github.com/husarion/rosbot_autonomy_ros/tree/humble-0.1.0) tag |
 
+> [!IMPORTANT]
+> This is a demonstration of autonomous navigation, meant for education and development. It is not a finished autonomous product. Supervise the robot the whole time and keep the gamepad at hand: its commands override navigation.
+
 ![autonomy-result](https://github-readme-figures.s3.eu-central-1.amazonaws.com/rosbot/rosbot-autonomy/rosbot-autonomy.webp)
 
 ## 🛠️ Setup Repository
@@ -162,6 +165,12 @@ exist on the namespaced `/<namespace>/tf` topic, never on the bridged global one
 `autonomy_preflight` remaps `/tf`(`_static`) to the relative topic itself so its checks
 keep working for a namespaced robot, the same way `bringup.launch.py` does for the rest
 of the nav2 stack via `SetRemap`.
+
+### Speed limit
+
+Navigation drives at up to 0.5 m/s by default, with every controller. The limit is
+`velocity_smoother.max_velocity` in [`nav2_common.yaml`](./rosbot_navigation/config/nav2_common.yaml);
+MPPI also plans with `vx_max` in [`nav2_mppi.yaml`](./rosbot_navigation/config/nav2_mppi.yaml).
 
 ### Velocity command arbitration
 

@@ -52,6 +52,13 @@ CLOCK_QOS = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
 # it starves the control loop instead of failing, so the robot creeps or stalls.
 MPPI_INCOMPATIBLE_CPU = "Intel(R) Atom(TM) x5-Z8350"
 
+DEMO_NOTICE = """\
+NOTE: this is a demonstration of autonomous navigation, meant for education and
+development. It is not a finished autonomous product. Supervise the robot the whole
+time and keep the gamepad at hand: its commands override navigation. The speed is
+limited to 0.5 m/s by default.
+"""
+
 
 class Check:
     def __init__(self, name, ok, detail, fix=None):
@@ -347,6 +354,8 @@ def main():
     jsonl = args.format == "jsonl"
     if jsonl:
         emit({"type": "begin", "namespace": args.namespace, "timeout": args.timeout})
+    else:
+        print(DEMO_NOTICE, flush=True)
 
     # Ordered cheapest-and-most-fundamental first: a dead driver explains every later
     # failure, so reporting it first keeps the output from burying the real cause.

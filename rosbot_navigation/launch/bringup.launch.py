@@ -366,6 +366,12 @@ def generate_launch_description():
             ],
             condition=IfCondition(preflight),
         ),
+        # autonomy_preflight prints the full notice; keep it when the gate is off.
+        LogInfo(
+            msg="\nThis is a demonstration of autonomous navigation, not a finished "
+            "autonomous product. Supervise the robot the whole time.\n",
+            condition=UnlessCondition(preflight),
+        ),
         namespaced(bringup_group, condition=UnlessCondition(preflight)),
     ]
 
