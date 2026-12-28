@@ -7,9 +7,6 @@ Autonomous navigation & mapping for ROSbot with a web user interface powered by 
 | Jazzy      | ✅ [`main`](https://github.com/husarion/rosbot_autonomy_ros/tree/main) branch                              |
 | Humble     | ❌ last supported: [`humble-0.1.0`](https://github.com/husarion/rosbot_autonomy_ros/tree/humble-0.1.0) tag |
 
-> [!IMPORTANT]
-> This is a demonstration of autonomous navigation, meant for education and development. It is not a finished autonomous product. Supervise the robot the whole time and keep the gamepad at hand: its commands override navigation.
-
 ![autonomy-result](https://github-readme-figures.s3.eu-central-1.amazonaws.com/rosbot/rosbot-autonomy/rosbot-autonomy.webp)
 
 ## 🛠️ Setup Repository
